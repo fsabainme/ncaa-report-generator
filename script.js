@@ -409,7 +409,7 @@ function toast(message) {
   setTimeout(() => element.classList.remove("show"), 2600);
 }
 
-document.getElementById("download-template").addEventListener("click", () => {
+window.downloadCourseTemplate = function () {
   toast("Preparing Excel template...");
   const workbook = XLSX.utils.book_new();
 
@@ -494,9 +494,10 @@ document.getElementById("download-template").addEventListener("click", () => {
     return;
   }
   toast("Excel template downloaded.");
-});
+};
+document.getElementById("download-template").addEventListener("click", window.downloadCourseTemplate);
 
-document.getElementById("excel-upload").addEventListener("change", async event => {
+window.importCourseWorkbook = async function (event) {
   const file = event.target.files?.[0];
   if (!file) return;
   toast("Reading Excel workbook...");
@@ -517,7 +518,8 @@ document.getElementById("excel-upload").addEventListener("change", async event =
   } finally {
     event.target.value = "";
   }
-});
+};
+document.getElementById("excel-upload").addEventListener("change", window.importCourseWorkbook);
 
 document.getElementById("print-pdf").addEventListener("click", () => {
   if (!window.html2pdf) {

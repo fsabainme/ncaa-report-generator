@@ -47,9 +47,9 @@
         <p>Upload a completed course report workbook or download the example file and follow the Instructions sheet.</p>
       </div>
       <div class="import-actions">
-        <button type="button" id="download-template" class="import-button secondary">Download Excel template</button>
+        <button type="button" id="download-template" class="import-button secondary" onclick="downloadCourseTemplate()">Download Excel template</button>
         <label class="import-button primary" for="excel-upload">Upload Excel file</label>
-        <input id="excel-upload" type="file" accept=".xlsx,.xls,.csv" hidden>
+        <input id="excel-upload" type="file" accept=".xlsx,.xls,.csv" onchange="importCourseWorkbook(event)" hidden>
       </div>
     </section>
 
