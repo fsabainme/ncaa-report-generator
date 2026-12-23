@@ -260,7 +260,6 @@ function saveData() {
 function restoreData() {
   const saved = localStorage.getItem("course-report-data");
   if (!saved) return;
-  toast("Preparing Excel template...");
   try {
     const data = JSON.parse(saved);
     Object.entries(data).forEach(([key, value]) => {
@@ -411,6 +410,7 @@ function toast(message) {
 }
 
 document.getElementById("download-template").addEventListener("click", () => {
+  toast("Preparing Excel template...");
   const workbook = XLSX.utils.book_new();
 
   const instructions = [
