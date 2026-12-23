@@ -105,7 +105,7 @@ function setNamedValue(name, value) {
 }
 
 function sheetRows(workbook, name) {
-  const sheet = workbook.Sheets[name];
+  const sheet = workbook.Sheets[name] || workbook.Sheets[workbook.SheetNames?.[0]];
   return sheet ? XLSX.utils.sheet_to_json(sheet, { defval:"" }) : [];
 }
 
@@ -486,7 +486,12 @@ document.getElementById("download-template").addEventListener("click", () => {
     XLSX.utils.aoa_to_sheet([planHeaders,planExample]),
     "Plan");
 
-  XLSX.writeFile(workbook, "course-report-import-template.xlsx");
+  try {
+    XLSX.writeFile(workbook, "course-report-import-template.xlsx");
+  } catch (error) {
+    toast(error.message || "The Excel template could not be generated.");
+    return;
+  }
   toast("Excel template downloaded.");
 });
 
