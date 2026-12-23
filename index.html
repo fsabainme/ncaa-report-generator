@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17172b">
+  <title>Numerical Analysis — Course Report</title>
+  <meta name="description" content="2026 course report dashboard for MATH421 Numerical Analysis">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-mark">421</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Numerical Analysis report home">
+      <span class="brand-index">421</span>
+      <span><strong>Numerical Analysis</strong><small>Course report · 2026</small></span>
+    </a>
+    <nav aria-label="Report sections">
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#outcomes">Outcomes</a>
+      <a class="nav-link" href="#actions">Actions</a>
+    </nav>
+    <button class="print-button" type="button" onclick="window.print()">Print report</button>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal">MATH421 · Second Semester · 2026</p>
+        <h1 class="reveal">Numerical<br><em>Analysis</em></h1>
+        <p class="hero-summary reveal">A data-led review of learner achievement, course outcomes and the actions that will strengthen the next offering.</p>
+      </div>
+
+      <aside class="hero-rail reveal">
+        <div>
+          <span class="rail-label">Institution</span>
+          <strong>King Abdulaziz University</strong>
+        </div>
+        <div>
+          <span class="rail-label">Faculty</span>
+          <strong>Faculty of Science</strong>
+        </div>
+        <div>
+          <span class="rail-label">Report date</span>
+          <strong>10 June 2026</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="metric-band" aria-label="Course summary">
+      <article class="metric metric-primary">
+        <span class="metric-label">Students completed</span>
+        <strong class="count" data-count="20">0</strong>
+        <small>of 24 enrolled</small>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Pass rate</span>
+        <strong class="count" data-count="95" data-suffix="%">0%</strong>
+        <small>19 students passed</small>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Sections</span>
+        <strong class="count" data-count="2">0</strong>
+        <small>SA 10984 · BA 48504</small>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Grade A+ / A</span>
+        <strong class="count" data-count="47" data-suffix="%">0%</strong>
+        <small>9 students overall</small>
+      </article>
+    </section>
+
+    <section class="grades section" aria-labelledby="grades-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">01 · Student results</p>
+          <h2 id="grades-title">Grade distribution</h2>
+        </div>
+        <div class="segment" role="tablist" aria-label="Select section">
+          <button class="segment-button active" type="button" role="tab" aria-selected="true" data-section="all">All sections</button>
+          <button class="segment-button" type="button" role="tab" aria-selected="false" data-section="male">Male</button>
+          <button class="segment-button" type="button" role="tab" aria-selected="false" data-section="female">Female</button>
+        </div>
+      </div>
+
+      <div class="grade-layout">
+        <div class="grade-chart" id="grade-chart" aria-label="Grade distribution chart"></div>
+        <aside class="insight-card">
+          <span class="insight-number">95<small>%</small></span>
+          <p>of students completing the course passed.</p>
+          <div class="insight-rule"></div>
+          <span class="insight-kicker">Most represented grade</span>
+          <strong>A+</strong>
+          <small>31.6% overall</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="outcomes section" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="section-heading light-heading">
+        <div>
+          <p class="eyebrow">02 · Learning outcomes</p>
+          <h2 id="outcomes-title">Achievement at a glance</h2>
+        </div>
+        <p class="section-note">Actual achievement against a 70% target, separated by section.</p>
+      </div>
+
+      <div class="outcome-panel">
+        <div class="outcome-tabs" role="tablist" aria-label="Learning outcome section">
+          <button class="outcome-tab active" type="button" role="tab" aria-selected="true" data-sex="male">Male section</button>
+          <button class="outcome-tab" type="button" role="tab" aria-selected="false" data-sex="female">Female section</button>
+        </div>
+        <div class="outcome-grid" id="outcome-grid"></div>
+      </div>
+    </section>
+
+    <section class="actions section" id="actions" aria-labelledby="actions-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">03 · Way forward</p>
+          <h2 id="actions-title">Focused improvement plan</h2>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <article class="action-card featured">
+          <span class="action-index">01</span>
+          <h3>Build weekly lab practice</h3>
+          <p>Add one structured laboratory hour each week for practical coding and computational methods.</p>
+          <span class="action-tag">Immediate</span>
+        </article>
+        <article class="action-card">
+          <span class="action-index">02</span>
+          <h3>Make practice visible</h3>
+          <p>Work through one representative question from every lesson on the board and in class.</p>
+          <span class="action-tag">Teaching</span>
+        </article>
+        <article class="action-card">
+          <span class="action-index">03</span>
+          <h3>Close outcome gaps</h3>
+          <p>Add focused exercises and instructional videos for knowledge and understanding outcomes below target.</p>
+          <span class="action-tag">CLO support</span>
+        </article>
+        <article class="action-card">
+          <span class="action-index">04</span>
+          <h3>Diversify assessment</h3>
+          <p>Develop alternative evaluation methods for students experiencing difficulty and track support.</p>
+          <span class="action-tag">Assessment</span>
+        </article>
+      </div>
+
+      <div class="prior-action">
+        <div>
+          <p class="eyebrow dark">From the previous offering</p>
+          <h3>MATLAB exercises added in class</h3>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Achievement</span><strong>60%</strong></div>
+          <div class="progress"><span style="--progress:60%"></span></div>
+          <small>The target was achieved to a satisfactory extent.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span class="footer-brand">MATH421</span>
+      <p>Numerical Analysis · Bachelor’s Degree</p>
+    </div>
+    <p>Department of Mathematics · Academic Year 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
