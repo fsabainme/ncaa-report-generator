@@ -260,6 +260,7 @@ function saveData() {
 function restoreData() {
   const saved = localStorage.getItem("course-report-data");
   if (!saved) return;
+  toast("Preparing Excel template...");
   try {
     const data = JSON.parse(saved);
     Object.entries(data).forEach(([key, value]) => {
@@ -498,6 +499,7 @@ document.getElementById("download-template").addEventListener("click", () => {
 document.getElementById("excel-upload").addEventListener("change", async event => {
   const file = event.target.files?.[0];
   if (!file) return;
+  toast("Reading Excel workbook...");
   if (!window.XLSX) {
     toast("Excel reader could not load. Refresh and try again.");
     return;
