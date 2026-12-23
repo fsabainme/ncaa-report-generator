@@ -92,6 +92,157 @@ function buildCloInputs() {
 buildGradeInputs();
 buildCloInputs();
 
+const normalizedHeader = value => String(value ?? "")
+  .trim()
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "_")
+  .replace(/^_|_$/g, "");
+
+function setNamedValue(name, value) {
+  if (value === undefined || value === null || value === "") return;
+  const field = form?.elements?.namedItem(name);
+  if (field) field.value = String(value);
+}
+
+function sheetRows(workbook, name) {
+  const sheet = workbook.Sheets[name];
+  return sheet ? XLSX.utils.sheet_to_json(sheet, { defval:"" }) : [];
+}
+
+function firstMatching(row, names) {
+  const rowKeys = Object.keys(row);
+  for (const name of names) {
+    const normalized = normalizedHeader(name);
+    const key = rowKeys.find(item => normalizedHeader(item) === normalized);
+    if (key !== undefined) return row[key];
+  }
+  return "";
+}
+
+function applyCourseRows(workbook) {
+  const rows = sheetRows(workbook, "Course");
+  if (!rows.length) return 0;
+  const row = rows[0];
+  const courseMap = [
+    ["COURSE_TITLE",["Course Title","course_title","title"]],
+    ["COURSE_CODE",["Course Code","course_code","code"]],
+    ["DEPARTMENT",["Department","department"]],
+    ["PROGRAM",["Program","program"]],
+    ["COLLEGE",["College","college"]],
+    ["INSTITUTION",["Institution","institution"]],
+    ["ACADEMIC_YEAR",["Academic Year","academic_year","year"]],
+    ["SEMESTER",["Semester","semester"]],
+    ["INSTRUCTOR",["Course Instructor","instructor"]],
+    ["COORDINATOR",["Course Coordinator","coordinator"]],
+    ["LOCATION",["Location","location"]],
+    ["SECTION_COUNT",["Number of Sections","section_count","sections"]],
+    ["BOYS_START",["Boys Starting","boys_start","boys"]],
+    ["GIRLS_START",["Girls Starting","girls_start","girls"]],
+    ["STUDENTS_START",["Students Starting","students_start","starting"]],
+    ["BOYS_COMPLETE",["Boys Completed","boys_complete"]],
+    ["GIRLS_COMPLETE",["Girls Completed","girls_complete"]],
+    ["STUDENTS_COMPLETE",["Students Completed","students_complete","completed"]],
+    ["REPORT_DATE",["Report Date","report_date","date"]]
+  ];
+  let count = 0;
+  courseMap.forEach(([name, names]) => {
+    const value = firstMatching(row, names);
+    if (value !== "") {
+      setNamedValue(name, value);
+      count++;
+    }
+  });
+  return count;
+}
+
+function applyGradeRows(workbook) {
+  const rows = sheetRows(workbook, "Grades");
+  if (!rows.length) return 0;
+  let count = 0;
+  rows.forEach(row => {
+    const prefixValue = firstMatching(row, ["Section","section"]);
+    const prefix = String(prefixValue || "").toUpperCase();
+    if (!["ALL","MALE","FEMALE"].includes(prefix)) return;
+    gradeLabels.forEach((label, index) => {
+      const countValue = firstMatching(row, [`${label} Count`, `${label}_Count`, `${label} Number`, `${label}`]);
+      const percentValue = firstMatching(row, [`${label} Percent`, `${label} Percentage`, `${label}%`]);
+      if (countValue !== "") {
+        setNamedValue(`${prefix}_COUNT_${index}`, countValue);
+        count++;
+      }
+      if (percentValue !== "") {
+        setNamedValue(`${prefix}_PERCENT_${index}`, percentValue);
+        count++;
+      }
+    });
+  });
+  return count;
+}
+
+function applyCloRows(workbook) {
+  const rows = sheetRows(workbook, "CLO");
+  if (!rows.length) return 0;
+  let count = 0;
+  rows.forEach(row => {
+    const section = String(firstMatching(row, ["Section","section"]) || "").toUpperCase();
+    const prefix = section === "FEMALE" ? "FEMALE" : section === "MALE" ? "MALE" : "";
+    const clo = String(firstMatching(row, ["CLO","clo","Outcome","outcome"]) || "").trim();
+    if (!prefix || !clo) return;
+    const plo = firstMatching(row, ["PLO","plo","Related PLO","related_plo"]);
+    const method = firstMatching(row, ["Assessment Method","assessment_method","Method"]);
+    const target = firstMatching(row, ["Target","target","Targeted Level","targeted_level"]);
+    const actual = firstMatching(row, ["Actual","actual","Actual Level","actual_level"]);
+    const description = firstMatching(row, ["Description","description","Outcome Description","outcome_description"]);
+    const comment = firstMatching(row, ["Comment","comment","Assessment Comment","assessment_comment"]);
+
+    let existing = cloDefaults[prefix].find(item => item[0] === clo);
+    if (!existing) {
+      existing = [clo,plo || "K1",method || "",target || "70%",actual || "0%",description || "",comment || ""];
+      cloDefaults[prefix].push(existing);
+    } else {
+      if (plo !== "") existing[1] = plo;
+      if (method !== "") existing[2] = method;
+      if (target !== "") existing[3] = target;
+      if (actual !== "") existing[4] = actual;
+      if (description !== "") existing[5] = description;
+      if (comment !== "") existing[6] = comment;
+    }
+    count++;
+  });
+  buildCloInputs();
+  return count;
+}
+
+function applyPlanRows(workbook) {
+  const rows = sheetRows(workbook, "Plan");
+  if (!rows.length) return 0;
+  const row = rows[0];
+  const planMap = [
+    ["GRADE_COMMENT",["Grade Comment","grade_comment"]],
+    ["MALE_RECOMMENDATIONS",["Male Recommendations","male_recommendations"]],
+    ["FEMALE_RECOMMENDATIONS",["Female Recommendations","female_recommendations"]],
+    ["TOPIC_NOT_COVERED",["Topic Not Covered","topic_not_covered"]],
+    ["TOPIC_REASON",["Topic Reason","topic_reason","Reason"]],
+    ["TOPIC_IMPACT",["Topic Impact","topic_impact","Extent of Impact"]],
+    ["TOPIC_ACTION",["Topic Action","topic_action","Compensating Action"]],
+    ["PRIOR_ACTION",["Prior Action","prior_action"]],
+    ["PRIOR_ACHIEVEMENT",["Prior Achievement","prior_achievement","Percentage of Achievement"]],
+    ["PRIOR_COMMENT",["Prior Comment","prior_comment"]],
+    ["EVALUATION_COMMENTS",["Evaluation Comments","evaluation_comments"]],
+    ["IMPROVEMENT_REC_1",["Improvement Recommendation 1","improvement_rec_1"]],
+    ["IMPROVEMENT_REC_2",["Improvement Recommendation 2","improvement_rec_2"]]
+  ];
+  let count = 0;
+  planMap.forEach(([name,names]) => {
+    const value = firstMatching(row,names);
+    if (value !== "") {
+      setNamedValue(name,value);
+      count++;
+    }
+  });
+  return count;
+}
+
 const form = document.getElementById("report-form");
 const preview = document.getElementById("report-preview");
 
@@ -257,6 +408,109 @@ function toast(message) {
   element.classList.add("show");
   setTimeout(() => element.classList.remove("show"), 2600);
 }
+
+document.getElementById("download-template").addEventListener("click", () => {
+  const workbook = XLSX.utils.book_new();
+
+  const instructions = [
+    ["Course Report Generator - Excel Import Instructions"],
+    ["1. Use the Course sheet for course and institution information."],
+    ["2. Use the Grades sheet for all, male, and female grade distributions."],
+    ["3. Use the CLO sheet for one row per course learning outcome."],
+    ["4. Use the Plan sheet for recommendations, topics, actions, and evaluation comments."],
+    ["5. Keep the column headings unchanged. Blank cells will remain blank in the form."],
+    ["6. After upload, review all generated fields before downloading Word or PDF."],
+    ["Accepted file types: .xlsx, .xls, and .csv"],
+  ];
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(instructions), "Instructions");
+
+  const courseHeaders = [
+    "Course Title","Course Code","Department","Program","College","Institution","Academic Year","Semester",
+    "Course Instructor","Course Coordinator","Location","Number of Sections","Boys Starting","Girls Starting",
+    "Students Starting","Boys Completed","Girls Completed","Students Completed","Report Date"
+  ];
+  const courseExample = [
+    "Example Course","EXM101","Example Department","Bachelor's Degree","Example College","Example University",
+    "2026","Second","Dr. Example Instructor","Dr. Example Coordinator","Main Campus","2",
+    "12","18","30","11","17","28","24-12-2026"
+  ];
+  XLSX.utils.book_append_sheet(workbook,
+    XLSX.utils.aoa_to_sheet([courseHeaders,courseExample]),
+    "Course");
+
+  const gradeHeaders = ["Section"];
+  gradeLabels.forEach(label => gradeHeaders.push(`${label} Count`));
+  gradeLabels.forEach(label => gradeHeaders.push(`${label} Percent`));
+  const gradeRows = [
+    gradeHeaders,
+    ["ALL",...gradeLabels.map(() => 0),...gradeLabels.map(() => 0)],
+    ["MALE",...gradeLabels.map(() => 0),...gradeLabels.map(() => 0)],
+    ["FEMALE",...gradeLabels.map(() => 0),...gradeLabels.map(() => 0)]
+  ];
+  XLSX.utils.book_append_sheet(workbook,
+    XLSX.utils.aoa_to_sheet(gradeRows),
+    "Grades");
+
+  const cloHeaders = ["Section","CLO","PLO","Assessment Method","Target","Actual","Description","Comment"];
+  const cloRows = [
+    ["MALE","1.1","K1","Quiz-1","70%","50%","Classify types of error","Example assessment comment"],
+    ["MALE","1.2","K1","Quiz-1","70%","50%","Clarify the rate of convergence","Example assessment comment"],
+    ["FEMALE","1.1","K1","Quiz-1","70%","55%","Classify types of error","Example assessment comment"],
+    ["FEMALE","1.2","K1","Quiz-1","70%","55%","Clarify the rate of convergence","Example assessment comment"]
+  ];
+  XLSX.utils.book_append_sheet(workbook,
+    XLSX.utils.aoa_to_sheet([cloHeaders,...cloRows]),
+    "CLO");
+
+  const planHeaders = [
+    "Grade Comment","Male Recommendations","Female Recommendations","Topic Not Covered","Topic Reason",
+    "Topic Impact","Topic Action","Prior Action","Prior Achievement","Prior Comment","Evaluation Comments",
+    "Improvement Recommendation 1","Improvement Recommendation 2"
+  ];
+  const planExample = [
+    "Add the student-grade comment",
+    "Add male-section recommendations",
+    "Add female-section recommendations",
+    "None",
+    "",
+    "",
+    "",
+    "Add prior improvement action",
+    "60%",
+    "Add achievement comment",
+    "No comments",
+    "Add applied-topic improvement recommendation",
+    "Add alternative assessment recommendation"
+  ];
+  XLSX.utils.book_append_sheet(workbook,
+    XLSX.utils.aoa_to_sheet([planHeaders,planExample]),
+    "Plan");
+
+  XLSX.writeFile(workbook, "course-report-import-template.xlsx");
+  toast("Excel template downloaded.");
+});
+
+document.getElementById("excel-upload").addEventListener("change", async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  if (!window.XLSX) {
+    toast("Excel reader could not load. Refresh and try again.");
+    return;
+  }
+  try {
+    const workbook = XLSX.read(await file.arrayBuffer(), { type:"array" });
+    const courseCount = applyCourseRows(workbook);
+    const gradeCount = applyGradeRows(workbook);
+    const cloCount = applyCloRows(workbook);
+    const planCount = applyPlanRows(workbook);
+    renderPreview();
+    toast(`Workbook loaded: ${courseCount + gradeCount + cloCount + planCount} fields imported. Review them before export.`);
+  } catch (error) {
+    toast(error.message || "The Excel file could not be read.");
+  } finally {
+    event.target.value = "";
+  }
+});
 
 document.getElementById("print-pdf").addEventListener("click", () => {
   if (!window.html2pdf) {
