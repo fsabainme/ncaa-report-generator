@@ -2,40 +2,40 @@ const gradeLabels = ["A+", "A", "B+", "B", "C+", "C", "D+", "D", "F", "Denied En
 
 const gradeDefaults = {
   ALL: {
-    count: [6,3,2,1,2,2,1,2,0,0,0,0,19,0,1],
-    percent: [31.6,15.7,10.5,5.3,10.5,10.5,5.3,10.5,0,0,0,0,95,0,5]
+    count: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    percent: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
   },
   MALE: {
-    count: [0,0,0,0,0,2,1,3,2,0,0,0,6,2,0],
-    percent: [0,0,0,0,0,25,12.5,37.5,25,0,0,0,75,25,0]
+    count: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    percent: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
   },
   FEMALE: {
-    count: [5,1,0,1,1,2,0,2,1,0,0,1,12,1,2],
-    percent: [31.25,6.25,0,6.25,6.25,12.5,0,12.5,12.5,0,0,18.75,75,6.25,12.5]
+    count: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    percent: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
   }
 };
 
 const cloDefaults = {
   MALE: [
-    ["1.1","K1","Quiz-1","70%","45%","Classify types of error (absolute and relative errors)","As the students were new to the subject, they found it difficult to understand the material clearly."],
-    ["1.2","K1","Quiz-1","70%","45%","Clarify the rate of convergence","As the students were new to the subject, they found it difficult to understand the material clearly."],
-    ["2.1","S3","Mid Exam","70%","67%","Compute the errors and the rates of convergence.","The target was achieved to a satisfactory extent."],
-    ["2.2","S3","Mid Exam","70%","67%","Approximate solution of nonlinear equations by iterative methods.","The target was achieved to a satisfactory extent."],
-    ["2.3","S3","Assignment","70%","65%","Analyze the Finite difference, Newton's divided difference, Lagrange interpolation, forward and backward difference.","The target was achieved to a satisfactory extent."],
-    ["2.4","S3","Final Exam","70%","55%","Implement numerical differentiation for the first and second derivative.","Students were unable to answer some of the questions satisfactorily."],
-    ["2.5","S3","Final Exam","70%","55%","Implement numerical integration using Trapezoidal and Simpson's rules.","Students were unable to answer some of the questions satisfactorily."],
-    ["2.6","S4","Practical Assignment","70%","60%","Write a computer code for computational method.","The target was achieved to a satisfactory extent."],
+    ["1.1","K1","Quiz-1","70%","0%","Knowledge and understanding outcome","Add the assessment result comment."],
+    ["1.2","K1","Quiz-1","70%","0%","Knowledge and understanding outcome","Add the assessment result comment."],
+    ["2.1","S3","Mid Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.2","S3","Mid Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.3","S3","Assignment","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.4","S3","Final Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.5","S3","Final Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.6","S4","Practical Assignment","70%","0%","Skill-based course outcome","Add the assessment result comment."],
     ["3.1","V2","Viva","70%","60%","Group discussion and management","The target was achieved to a satisfactory extent."]
   ],
   FEMALE: [
-    ["1.1","K1","Quiz-1","70%","50%","Classify types of error (absolute and relative errors)","As the students were new to the subject, they found it difficult to understand the material clearly."],
-    ["1.2","K1","Quiz-1","70%","50%","Clarify the rate of convergence","As the students were new to the subject, they found it difficult to understand the material clearly."],
-    ["2.1","S3","Mid Exam","70%","68%","Compute the errors and the rates of convergence.","The target was achieved to a satisfactory extent."],
-    ["2.2","S3","Mid Exam","70%","68%","Approximate solution of nonlinear equations by iterative methods.","The target was achieved to a satisfactory extent."],
-    ["2.3","S3","Assignment","70%","67%","Analyze the Finite difference, Newton's divided difference, Lagrange interpolation, forward and backward difference.","The target was achieved to a satisfactory extent."],
-    ["2.4","S3","Final Exam","70%","58%","Implement numerical differentiation for the first and second derivative.","Students were unable to answer some of the questions satisfactorily."],
-    ["2.5","S3","Final Exam","70%","58%","Implement numerical integration using Trapezoidal and Simpson's rules.","Students were unable to answer some of the questions satisfactorily."],
-    ["2.6","S4","Practical Assignment","70%","62%","Write a computer code for computational method.","The target was achieved to a satisfactory extent."],
+    ["1.1","K1","Quiz-1","70%","0%","Knowledge and understanding outcome","Add the assessment result comment."],
+    ["1.2","K1","Quiz-1","70%","0%","Knowledge and understanding outcome","Add the assessment result comment."],
+    ["2.1","S3","Mid Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.2","S3","Mid Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.3","S3","Assignment","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.4","S3","Final Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.5","S3","Final Exam","70%","0%","Skill-based course outcome","Add the assessment result comment."],
+    ["2.6","S4","Practical Assignment","70%","0%","Skill-based course outcome","Add the assessment result comment."],
     ["3.1","V2","Viva","70%","62%","Group discussion and management","The target was achieved to a satisfactory extent."]
   ]
 };
@@ -226,6 +226,22 @@ function renderPreview() {
 restoreData();
 renderPreview();
 form.addEventListener("input", renderPreview);
+
+const workspace = document.querySelector(".workspace");
+const previewToggle = document.getElementById("preview-toggle");
+const previewToggleText = previewToggle.querySelector(".preview-toggle-text");
+previewToggle.addEventListener("click", () => {
+  const hidden = workspace.classList.toggle("preview-hidden");
+  previewToggle.setAttribute("aria-expanded", String(!hidden));
+  previewToggleText.textContent = hidden ? "Show preview" : "Hide preview";
+  localStorage.setItem("course-report-preview-hidden", String(hidden));
+});
+
+if (localStorage.getItem("course-report-preview-hidden") === "true") {
+  workspace.classList.add("preview-hidden");
+  previewToggle.setAttribute("aria-expanded", "false");
+  previewToggleText.textContent = "Show preview";
+}
 
 document.querySelectorAll(".step").forEach(button => {
   button.addEventListener("click", () => {

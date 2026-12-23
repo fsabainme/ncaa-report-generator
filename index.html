@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Course Report Generator</title>
+  <title>Saudi Arabia Course Report Generator</title>
   <meta name="description" content="Enter course report information and export the completed report as Word or PDF.">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,7 +11,7 @@
   <aside class="sidebar">
     <a class="sidebar-brand" href="#report-preview">
       <span class="brand-mark">CR</span>
-      <span><strong>Course Report</strong><small>Generator</small></span>
+      <span><strong>Course Report</strong><small>Generator · NCAAA format</small></span>
     </a>
     <nav class="step-nav" aria-label="Report sections">
       <button type="button" class="step active" data-target="course-fields">1. Course information</button>
@@ -28,10 +28,16 @@
   <main>
     <header class="workspace-header">
       <div>
-        <p class="kicker">MATH421 · Report workspace</p>
-        <h1>Complete the course report</h1>
+        <p class="kicker">NCAAA · Saudi Arabia · Report workspace</p>
+        <h1>Course Report Generator</h1>
       </div>
-      <div class="status"><span></span> All changes saved locally</div>
+      <div class="header-actions">
+        <div class="status"><span></span> All changes saved locally</div>
+        <button type="button" id="preview-toggle" class="preview-toggle" aria-expanded="true" aria-controls="preview-column">
+          <span class="preview-toggle-icon">▥</span>
+          <span class="preview-toggle-text">Hide preview</span>
+        </button>
+      </div>
     </header>
 
     <div class="workspace">
@@ -39,31 +45,31 @@
         <section id="course-fields" class="form-section">
           <div class="section-title"><span>01</span><h2>Course information</h2></div>
           <div class="field-grid">
-            <label>Course title<input name="COURSE_TITLE" value="Numerical Analysis"></label>
-            <label>Course code<input name="COURSE_CODE" value="MATH421"></label>
-            <label>Department<input name="DEPARTMENT" value="Mathematics"></label>
-            <label>Program<input name="PROGRAM" value="Bachelor's Degree"></label>
-            <label>College<input name="COLLEGE" value="Faculty of Science"></label>
-            <label>Institution<input name="INSTITUTION" value="King Abdulaziz University"></label>
-            <label>Academic year<input name="ACADEMIC_YEAR" value="2026"></label>
-            <label>Semester<input name="SEMESTER" value="Second"></label>
-            <label>Course instructor<input name="INSTRUCTOR" value="Dr. M. Alamoudi"></label>
-            <label>Course coordinator<input name="COORDINATOR" value="M. A."></label>
-            <label>Location<input name="LOCATION" value="Main campus"></label>
-            <label>Number of sections<input name="SECTION_COUNT" type="number" value="2"></label>
-            <label>Boys starting<input name="BOYS_START" type="number" value="8"></label>
-            <label>Girls starting<input name="GIRLS_START" type="number" value="16"></label>
-            <label>Students starting<input name="STUDENTS_START" type="number" value="24"></label>
-            <label>Boys completed<input name="BOYS_COMPLETE" type="number" value="6"></label>
-            <label>Girls completed<input name="GIRLS_COMPLETE" type="number" value="14"></label>
-            <label>Students completed<input name="STUDENTS_COMPLETE" type="number" value="20"></label>
-            <label>Report date<input name="REPORT_DATE" value="10-06-2026"></label>
+            <label>Course title<input name="COURSE_TITLE" value="" placeholder="Enter the course title"></label>
+            <label>Course code<input name="COURSE_CODE" value="" placeholder="Enter the course code"></label>
+            <label>Department<input name="DEPARTMENT" value="" placeholder="Enter the department"></label>
+            <label>Program<input name="PROGRAM" value="" placeholder="e.g. Bachelor's Degree"></label>
+            <label>College<input name="COLLEGE" value="" placeholder="Enter the college"></label>
+            <label>Institution<input name="INSTITUTION" value="" placeholder="Enter the institution"></label>
+            <label>Academic year<input name="ACADEMIC_YEAR" value="" placeholder="e.g. 2026"></label>
+            <label>Semester<input name="SEMESTER" value="" placeholder="First / Second / Third"></label>
+            <label>Course instructor<input name="INSTRUCTOR" value="" placeholder="Enter instructor name"></label>
+            <label>Course coordinator<input name="COORDINATOR" value="" placeholder="Enter coordinator name"></label>
+            <label>Location<input name="LOCATION" value="" placeholder="Enter campus or location"></label>
+            <label>Number of sections<input name="SECTION_COUNT" type="number" value="" placeholder="e.g. 2"></label>
+            <label>Boys starting<input name="BOYS_START" type="number" value="" placeholder="0"></label>
+            <label>Girls starting<input name="GIRLS_START" type="number" value="" placeholder="0"></label>
+            <label>Students starting<input name="STUDENTS_START" type="number" value="" placeholder="0"></label>
+            <label>Boys completed<input name="BOYS_COMPLETE" type="number" value="" placeholder="0"></label>
+            <label>Girls completed<input name="GIRLS_COMPLETE" type="number" value="" placeholder="0"></label>
+            <label>Students completed<input name="STUDENTS_COMPLETE" type="number" value="" placeholder="0"></label>
+            <label>Report date<input name="REPORT_DATE" value="" placeholder="DD-MM-YYYY"></label>
           </div>
         </section>
 
         <section id="grade-fields" class="form-section">
           <div class="section-title"><span>02</span><h2>Student results</h2></div>
-          <label class="wide">Comment on student grades<textarea name="GRADE_COMMENT" rows="4">Students gained advantages from the reference platform, which facilitated the completion of electronic assignments and quizzes. The subject necessitates ongoing training for students during lectures and encouragement to solve questions analogous to the examples provided.</textarea></label>
+          <label class="wide">Comment on student grades<textarea name="GRADE_COMMENT" rows="4" placeholder="Describe factors that affected student results"></textarea></label>
           <div id="grade-inputs"></div>
         </section>
 
@@ -72,12 +78,12 @@
           <div class="clo-section">
             <h3>Male section</h3>
             <div id="male-clo-inputs" class="clo-list"></div>
-            <label class="wide">Male section recommendations<textarea name="MALE_RECOMMENDATIONS" rows="5">We propose the inclusion of an additional laboratory hour each week to facilitate practical coding exercises. Engage students in solving class exercises by working through at least one question from each lesson on the board. Students have completed certain homework exercises during lectures. Focus on Course Learning Outcomes (CLOs) where students have not met the target level by solving additional exercises and instructional videos.</textarea></label>
+            <label class="wide">Male section recommendations<textarea name="MALE_RECOMMENDATIONS" rows="5" placeholder="Enter recommendations for the male section"></textarea></label>
           </div>
           <div class="clo-section">
             <h3>Female section</h3>
             <div id="female-clo-inputs" class="clo-list"></div>
-            <label class="wide">Female section recommendations<textarea name="FEMALE_RECOMMENDATIONS" rows="5">We recommend adding a lab hour every week to practice on code. Encourage the students to solve the homework. By the end of each chapter, we solve the homework in class. Ask one student to solve one question from each lesson on the board. The students solved some homework exercises during lectures. Concentrate on CLOs where students did not achieve the target level and add videos to improve understanding.</textarea></label>
+            <label class="wide">Female section recommendations<textarea name="FEMALE_RECOMMENDATIONS" rows="5" placeholder="Enter recommendations for the female section"></textarea></label>
           </div>
         </section>
 
@@ -88,17 +94,17 @@
             <label class="wide">Reason / discrepancies<textarea name="TOPIC_REASON" rows="3"></textarea></label>
             <label class="wide">Extent of impact<textarea name="TOPIC_IMPACT" rows="3"></textarea></label>
             <label class="wide">Compensating action<textarea name="TOPIC_ACTION" rows="3"></textarea></label>
-            <label class="wide">Prior improvement action<textarea name="PRIOR_ACTION" rows="3">We have added additional MATLAB exercises that the teacher completed in class.</textarea></label>
-            <label>Percentage of achievement<input name="PRIOR_ACHIEVEMENT" value="60% actions plan was achieved"></label>
-            <label>Prior action comment<input name="PRIOR_COMMENT" value="The target was achieved to a satisfactory extent."></label>
-            <label class="wide">Overall student evaluation and comments<textarea name="EVALUATION_COMMENTS" rows="3">No comments</textarea></label>
-            <label class="wide">Improvement recommendation — applied topics<textarea name="IMPROVEMENT_REC_1" rows="3">We will use some applied topics from the book Numerical Analysis by Timothy Sauer.</textarea></label>
-            <label class="wide">Improvement recommendation — assessment<textarea name="IMPROVEMENT_REC_2" rows="3">Develop alternative evaluation methods to support students experiencing difficulties.</textarea></label>
+            <label class="wide">Prior improvement action<textarea name="PRIOR_ACTION" rows="3" placeholder="Enter the improvement action from the previous offering"></textarea></label>
+            <label>Percentage of achievement<input name="PRIOR_ACHIEVEMENT" value="" placeholder="e.g. 60%"></label>
+            <label>Prior action comment<input name="PRIOR_COMMENT" value="" placeholder="Enter the achievement comment"></label>
+            <label class="wide">Overall student evaluation and comments<textarea name="EVALUATION_COMMENTS" rows="3" placeholder="Enter overall comments"></textarea></label>
+            <label class="wide">Improvement recommendation — applied topics<textarea name="IMPROVEMENT_REC_1" rows="3" placeholder="Enter applied-topic recommendations"></textarea></label>
+            <label class="wide">Improvement recommendation — assessment<textarea name="IMPROVEMENT_REC_2" rows="3" placeholder="Enter alternative assessment recommendations"></textarea></label>
           </div>
         </section>
       </form>
 
-      <aside class="preview-column">
+      <aside id="preview-column" class="preview-column">
         <div class="preview-toolbar">
           <strong>Live preview</strong>
           <span id="preview-status">A4 · Portrait</span>
